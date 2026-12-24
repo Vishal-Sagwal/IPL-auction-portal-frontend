@@ -1,0 +1,62 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { margin: 0; background: #f5f6f8; color: #222; }
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+button {
+  padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer;
+  background: #2563eb; color: #fff; font-weight: 500;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.danger { background: #dc2626; }
+button.secondary { background: #6b7280; }
+input, select {
+  padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; width: 100%;
+}
+input:focus, select:focus { border-color: #2563eb; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f9fafb; cursor: pointer; user-select: none; }
+.error { color: #dc2626; font-size: 14px; margin: 6px 0; }
+.row { display: flex; gap: 10px; align-items: center; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.modal { background: #fff; padding: 20px; border-radius: 8px; width: 420px; max-width: 95vw; }
+.modal h3 { margin-top: 0; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 13px; margin-bottom: 4px; color: #444; }
+.form-bundle {display: flex; justify-content: flex-start; align-items: center; gap: 20px;}
+.fixed-right-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+}
+/* Full-screen backdrop */
+.modal-overlay {
+  position: fixed;
+  inset: 0;                 /* top/right/bottom/left = 0 */
+  z-index: 1000;
+  display: flex;
+  align-items: center;      /* vertical center */
+  justify-content: center;  /* horizontal center */
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px); /* optional */
+  padding: 16px;            /* keeps dialog off edges on small screens */
+  overflow-y: auto;         /* allows scroll if dialog is tall */
+}
+
+/* The dialog itself */
+.modal-dialog {
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+  max-width: 600px;         /* adjust to taste */
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 24px;
+}
